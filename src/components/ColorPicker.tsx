@@ -1,18 +1,13 @@
-import { useState } from 'react';
 import { Palette } from 'lucide-react';
 
 interface ColorPickerProps {
+  value: string;
   onColorChange: (color: string) => void;
-  defaultColor?: string;
 }
 
-export function ColorPicker({ onColorChange, defaultColor = '#3b82f6' }: ColorPickerProps) {
-  const [color, setColor] = useState(defaultColor);
-
+export function ColorPicker({ value, onColorChange }: ColorPickerProps) {
   const handleColorChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newColor = e.target.value;
-    setColor(newColor);
-    onColorChange(newColor);
+    onColorChange(e.target.value);
   };
 
   return (
@@ -20,7 +15,7 @@ export function ColorPicker({ onColorChange, defaultColor = '#3b82f6' }: ColorPi
       <div className="relative">
         <input
           type="color"
-          value={color}
+          value={value}
           onChange={handleColorChange}
           className="h-16 w-16 cursor-pointer rounded-lg border-2 border-border"
           title="Select a color"
@@ -31,7 +26,7 @@ export function ColorPicker({ onColorChange, defaultColor = '#3b82f6' }: ColorPi
           <Palette className="h-4 w-4" />
           <span>Select a color</span>
         </div>
-        <div className="font-mono text-lg font-semibold uppercase">{color}</div>
+        <div className="font-mono text-lg font-semibold uppercase">{value}</div>
       </div>
     </div>
   );
